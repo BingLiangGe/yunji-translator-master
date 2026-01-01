@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunjivip.cloud.admin.mapper.sync.CloudTransAsyncSubTaskMapper">
+
+    <!--根据上级任务记录id集合查询删除的信息-->
+    <select id="getListByTaskIds" resultType="com.yunjivip.cloud.dubbo.vo.CloudTransAsyncTaskDelVO">
+        SELECT
+            id,
+            `name`,
+            file_url,
+            file_size,
+            sync_id
+        FROM cloud_trans_async_sub_task WHERE task_id IN
+        <foreach collection="taskIdIdList" item="taskId" open="(" close=")" separator=",">
+            #{taskId}
+        </foreach>
+    </select>
+</mapper>

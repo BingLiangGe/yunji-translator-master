@@ -1,0 +1,75 @@
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# virtual machine crash logs
+hs_err_pid*
+
+##ignore this file##
+target
+/logs/
+*.log
+.classpath
+.project
+.settings
+
+ ##filter databfile、sln file##
+*.mdb
+*.ldb
+*.sln
+
+##class file##
+*.com
+*.class
+*.exe
+*.o
+
+# compression file
+*.7z
+*.dmg
+*.gz
+*.iso
+*.rar
+*.tar
+*.zip
+*.via
+*.tmp
+*.err
+
+# OS generated files #
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+
+### IntelliJ IDEA ###
+.idea
+*.iml
+**/*.iml
+*.iws
+*.ipr
+data/
+**/.DS_Store
+
+/convertFile/
+native
+
+# 本地私密配置
+application-local.yml
+application-local.yaml
+*.env
+*.pem
+*.p12
+*.jks
+
+# IDE
+.idea/
+*.iml

@@ -1,0 +1,178 @@
+server:
+  port: 30330
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  profiles:
+    active: test
+  application:
+    name: translator-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        service: ${spring.application.name}
+        group: TRANSLATOR_GROUP
+        username: nacos
+        password: ${nacos.password}
+        port: ${server.port}
+        ip: ${nacos.host-ip}
+        metadata:
+          preserve-heart-beat: false
+      config:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        file-extension: yml
+        group: TRANSLATOR_GROUP
+        enabled: true
+        refresh-enabled: true
+        username: nacos
+        password: ${nacos.password}
+        shared-configs[0]:
+          data-id: translator-common-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+        shared-configs[1]:
+          data-id: translator-gateway-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+
+    gateway:
+      httpclient:
+        response-timeout: 50s
+      discovery:
+        locator:
+          enabled: true
+          lowerCaseServiceId: true
+      default-filters:
+        - name: Hystrix
+          args:
+            name: default
+            fallbackUri: forward:/fallback
+      routes:
+        # 鉴权路由
+        - id: translator-auth
+          uri: lb://translator-auth
+          predicates:
+            - Path=/auth/**
+          filters:
+            - ApiAuthInfoGatewayFilter
+            - StripPrefix=1
+        # api路由
+        - id: translator-api
+          uri: lb://translator-api
+          predicates:
+            - Path=/api/**
+          filters:
+            - ApiAuthInfoGatewayFilter
+            - StripPrefix=1
+        # 管理后台路由
+        - id: translator-admin
+          uri: lb://translator-admin
+          predicates:
+            - Path=/admin/**
+          filters:
+#            - name: AdminAuthInfoGatewayFilter  # 身份校验
+            - ApiAuthInfoGatewayFilter
+            - StripPrefix=1
+        - id: translator-ws-gateway
+          uri: lb://translator-ws-gateway
+          predicates:
+            - Path=/wsapi/**
+          filters:
+            - ApiAuthInfoGatewayFilter
+            - StripPrefix=1
+        - id: mosstalk-biz
+          uri: lb://mosstalk-biz
+          predicates:
+            - Path=/aismart-api/**
+          filters:
+            - AdminAuthInfoGatewayFilter
+            - StripPrefix=1
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allow-credentials: true
+            allowed-origins: "*"
+            allowed-headers: "*"
+            allowed-methods: "*"
+            max-age: 3600
+  messages:
+    encoding: UTF-8
+    basename: i18n/messages
+  autoconfigure:
+    exclude: com.yunjivip.cloud.core.event.EventBus
+# 信号量隔离，30秒后自动超时
+hystrix:
+  command:
+    default:
+      execution:
+        timeout:
+          enabled: true
+        fallback:
+          isolation:
+            semaphore:
+              maxConcurrentRequests: 1000
+        isolation:
+          strategy: SEMAPHORE
+          semaphore:
+            # 由于我们使用SEMAPHORE模式,当每个feign并发发起请求超过此值时,请求会被拒绝,直接调用降级方法
+            maxConcurrentRequests: 1000
+          thread:
+            timeoutInMilliseconds: 50000
+  shareSecurityContext: true
+
+dubbo:
+  consumer:
+    check: false
+    timeout: 10000
+    tag: 'translator-admin'
+  cloud:
+    subscribed-services: 'trans-admin'
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+  protocols:
+    dubbo:
+      name: dubbo
+      port: -1
+  registry:
+    # 挂载到 nacos
+    address: nacos://${nacos.url}?namespace=${nacos.namespace}&group=TRANSLATOR_GROUP
+  service:
+    version: 1.0.0
+
+info:
+  title: ${spring.application.name}
+  author: X-TAN
+  version: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: ALWAYS
+#ignore:
+#  urls:
+#    - /auth/user
+#    - /auth/sdk
+#    - /auth/offline/auth/cert
+#    - /auth/offline/auth/addAppInfo
+#    - /api/ws/token
+#    - /api/share/shareTransAsync
+#    - /api/share/shareAsrRecord
+#    - /api/share/shareDialogue
+#    - /api/share/downTransAsyncWord
+#    - /api/share/downAsrRecordWord
+#    - /api/share/downDialogue
+#    - /api/thirdPart/register
+#    - /api/thirdPart/authorization
+#    - /admin/open/api/monitor/reloadCacheDbInit
+#    - /admin/test/language

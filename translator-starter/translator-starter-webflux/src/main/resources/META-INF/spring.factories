@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    com.yunjivip.cloud.starter.webflux.GlobalExceptionHandler,\
+    com.yunjivip.cloud.starter.webflux.JacksonSerializer,\
+    com.yunjivip.cloud.starter.webflux.WebFluxConfig

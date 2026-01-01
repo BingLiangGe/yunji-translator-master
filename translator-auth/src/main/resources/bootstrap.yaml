@@ -1,0 +1,85 @@
+server:
+  port: 30333
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  application:
+    name: translator-auth
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        service: ${spring.application.name}
+        group: TRANSLATOR_GROUP
+        username: nacos
+        password: ${nacos.password}
+        port: ${server.port}
+        ip: ${nacos.host-ip}
+        metadata:
+          preserve-heart-beat: false
+      config:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        group: TRANSLATOR_GROUP
+        username: nacos
+        password: ${nacos.password}
+        enabled: true
+        refresh-enabled: true
+        file-extension: yml
+        shared-configs[0]:
+          data-id: translator-common-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+        shared-configs[1]:
+          data-id: translator-property-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+
+
+dubbo:
+  consumer:
+    check: false
+    timeout: 5000
+    tag: 'translator-admin'
+  cloud:
+    subscribed-services: 'translator-admin'
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+  protocols:
+    dubbo:
+      name: dubbo
+      port: -1
+  registry:
+    # 挂载到 nacos
+    address: nacos://${nacos.url}?namespace=${nacos.namespace}&group=TRANSLATOR_GROUP
+  service:
+    version: 1.0.0
+
+info:
+  title: ${spring.application.name}
+  author: X-TAN
+  version: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: ALWAYS
+
+#token:
+#  expire: 7 # 所有的token失效时间（天）
+#
+#youdao:
+#  ocr:
+#    url: http://openapi.youdao.com/ocrapi
+#    appKey: 2287e609cbca8b0a
+#    appSecretkey: ZmBPtM529Juhb9bPxkok6U82vkK5OGXH

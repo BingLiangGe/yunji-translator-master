@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.yunjivip.cloud.core.config.OssConfig,\
+  com.yunjivip.cloud.core.config.AsyncConfig,\
+  com.yunjivip.cloud.core.event.EventBus

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunjivip.cloud.admin.mapper.sync.CloudUserCapacityMapper">
+
+    <!--根据用户id查询用户网盘容量详情-->
+    <select id="getUserCapacityByUIdAndAppId" resultType="com.yunjivip.cloud.dubbo.vo.CloudUserCapacityInfoVO">
+        SELECT
+            `id`,
+            `user_id`,
+            `app_id`,
+            `have_used_capacity`,
+            `usable_capacity`,
+            `total_capacity`
+        FROM cloud_user_capacity WHERE `user_id` = #{userId} AND `app_id` = #{appId}
+    </select>
+
+    <!--扣除用户的可用网盘容量-->
+    <update id="deductUserCapacity">
+        UPDATE cloud_user_capacity SET have_used_capacity = have_used_capacity + #{fileSize}, usable_capacity = usable_capacity - #{fileSize}
+        WHERE `user_id` = #{userId} AND `app_id` = #{appId} AND usable_capacity > 0
+    </update>
+
+    <!--添加用户的可用网盘容量-->
+    <insert id="addUserCapacity">
+        UPDATE cloud_user_capacity SET have_used_capacity = have_used_capacity - #{fileSize}, usable_capacity = usable_capacity + #{fileSize}
+        WHERE `user_id` = #{userId} AND `app_id` = #{appId} AND have_used_capacity > 0
+    </insert>
+</mapper>

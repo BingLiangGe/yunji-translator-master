@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.yunjivip</groupId>
+    <artifactId>translator</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <modules>
+        <module>translator-gateway</module>
+        <module>translator-starter</module>
+        <module>translator-admin</module>
+        <module>translator-api</module>
+        <module>translator-ws-gateway</module>
+        <module>translator-auth</module>
+    </modules>
+    <packaging>pom</packaging>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+<!--        <maven.compiler.release>8</maven.compiler.release>-->
+        <!-- system -->
+        <java.version>1.8</java.version>
+        <encoding>UTF-8</encoding>
+        <project.build.sourceEncoding>${encoding}</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>${encoding}</project.reporting.outputEncoding>
+        <!-- spring -->
+        <spring.boot.version>2.3.6.RELEASE</spring.boot.version>
+        <spring.cloud.version>Hoxton.SR9</spring.cloud.version>
+        <!-- alibaba-cloud -->
+        <alibaba.cloud.version>2.2.5.RELEASE</alibaba.cloud.version>
+        <!-- json -->
+        <fastjson.version>1.2.83</fastjson.version>
+        <!-- redission -->
+        <redission.version>3.11.4</redission.version>
+        <!-- mybatis -->
+        <mybatis.plus.extension.version>3.4.0</mybatis.plus.extension.version>
+        <!-- 校验器版本 -->
+        <javax.validation.version>2.0.1.Final</javax.validation.version>
+        <!-- okhttp版本 -->
+        <okhttp.version>4.9.3</okhttp.version>
+        <!-- inner module -->
+        <inner.module.version>1.0-SNAPSHOT</inner.module.version>
+        <!-- guava -->
+        <guava.version>29.0-jre</guava.version>
+        <!-- dom4j -->
+        <dom4j.version>2.1.3</dom4j.version>
+        <!-- jwt -->
+        <jwt.version>9.8.1</jwt.version>
+        <!-- validator -->
+        <hibernate.validator.version>6.1.7.Final</hibernate.validator.version>
+        <mybatis-plus.datasource.verison>3.1.1</mybatis-plus.datasource.verison>
+        <skywalking.apm.logback>8.7.0</skywalking.apm.logback>
+        <skywalking.apm.trace>8.7.0</skywalking.apm.trace>
+        <tesseract.ocr.version>4.1.0</tesseract.ocr.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- spring-cloud-dependencies -->
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring.cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- spring-boot-dependencies -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- spring-cloud-alibaba-dependencies -->
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+                <version>${alibaba.cloud.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-dubbo</artifactId>
+                <version>${alibaba.cloud.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+                <version>${alibaba.cloud.version}</version>
+            </dependency>
+
+<!--            <dependency>-->
+<!--                <groupId>com.alibaba.spring</groupId>-->
+<!--                <artifactId>spring-context-support</artifactId>-->
+<!--                <version>1.0.11</version>-->
+<!--            </dependency>-->
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-configuration-processor</artifactId>
+                <version>${spring.boot.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-amqp</artifactId>
+                <version>${spring.boot.version}</version>
+            </dependency>
+
+            <!-- javax.validation -->
+            <dependency>
+                <groupId>javax.validation</groupId>
+                <artifactId>validation-api</artifactId>
+                <version>${javax.validation.version}</version>
+            </dependency>
+            <!-- mybatis -->
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <version>${mybatis.plus.extension.version}</version>
+            </dependency>
+            <!-- fastJson -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>${fastjson.version}</version>
+            </dependency>
+            <!-- okhttp3 -->
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp-urlconnection</artifactId>
+                <version>${okhttp.version}</version>
+            </dependency>
+            <!-- dom4j -->
+            <dependency>
+                <groupId>org.dom4j</groupId>
+                <artifactId>dom4j</artifactId>
+                <version>${dom4j.version}</version>
+            </dependency>
+            <!-- guava -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <!-- JWT -->
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>${jwt.version}</version>
+            </dependency>
+
+            <!-- validator -->
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${hibernate.validator.version}</version>
+            </dependency>
+            <!-- inner-mode-dependencies -->
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-core</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-dubbo</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-redis</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-web</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-mybatis</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-websocket</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-webflux</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-mongo</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-oss</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <!-- trans-provider-dependencies -->
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-trans-provider</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-dubbo-admin</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.yunjivip</groupId>
+                <artifactId>translator-starter-dubbo-netdisc</artifactId>
+                <version>${inner.module.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+                <version>${mybatis-plus.datasource.verison}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.skywalking</groupId>
+                <artifactId>apm-toolkit-logback-1.x</artifactId>
+                <version>${skywalking.apm.logback}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.skywalking</groupId>
+                <artifactId>apm-toolkit-opentracing</artifactId>
+                <version>${skywalking.apm.trace}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>net.sourceforge.tess4j</groupId>
+                <artifactId>tess4j</artifactId>
+                <version>${tesseract.ocr.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.projectreactor</groupId>
+                <artifactId>reactor-core</artifactId>
+                <version>3.7.4</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.houbb</groupId>
+                <artifactId>opencc4j</artifactId>
+                <version>1.13.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.hzh</groupId>
+                <artifactId>natives-jni</artifactId>
+                <version>1.0.0-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.yunji</groupId>
+                <artifactId>yunji-logger</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjrt</artifactId>
+            <version>1.9.7</version>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+        </resources>
+        <!-- 统一插件配置 -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <target>${java.version}</target>
+                    <source>${java.version}</source>
+                    <encoding>${encoding}</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.0.0-M5</version>
+                <configuration>
+                    <skipTests>true</skipTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- 配置依赖仓库 -->
+    <repositories>
+        <repository>
+            <id>aliyun</id>
+            <url>https://maven.aliyun.com/nexus/content/groups/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>maven-cognitiveservices-speech</id>
+            <name>Microsoft Cognitive Services Speech Maven Repository</name>
+            <url>https://csspeechstorage.blob.core.windows.net/maven/</url>
+        </repository>
+    </repositories>
+
+    <!-- 配置插件仓库 -->
+    <pluginRepositories>
+        <pluginRepository>
+            <id>aliyun-plugin</id>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </pluginRepository>
+    </pluginRepositories>
+</project>

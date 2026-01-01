@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.yunjivip.cloud.starter.redis.RedissonClientConfig,\
+  com.yunjivip.cloud.starter.redis.RedisConfig

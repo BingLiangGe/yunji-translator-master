@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.yunjivip.cloud.admin.mapper.trans.TransChannelWeightMapper">
+
+    <resultMap id="transChannelWeight" type="com.yunjivip.cloud.admin.model.trans.channel.TransChannelWeight">
+        <result property="transType" column="trans_type" />
+        <result property="channelCode" column="channel_code" />
+        <result property="weight" column="weight" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+
+    <select id="selectEnableList" resultMap="transChannelWeight">
+        select
+            a.trans_type,
+            a.channel_code,
+            a.weight,
+            a.create_time,
+            a.update_time
+        from
+            trans_channel_weight a
+        inner join
+            trans_channel b on a.channel_code=b.channel_code
+        where
+            b.status=1
+    </select>
+
+</mapper>

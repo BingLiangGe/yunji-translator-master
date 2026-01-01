@@ -1,0 +1,90 @@
+server:
+  port: 30331
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  profiles:
+    active: test
+  application:
+    name: translator-admin
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        service: ${spring.application.name}
+        group: TRANSLATOR_GROUP
+        username: nacos
+        password: ${nacos.password}
+        port: ${server.port}
+        ip: ${nacos.host-ip}
+        metadata:
+          preserve-heart-beat: false
+      config:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        username: nacos
+        password: ${nacos.password}
+        file-extension: yml
+        enabled: true
+        refresh-enabled: true
+        group: TRANSLATOR_GROUP
+        shared-configs[0]:
+          data-id: translator-common-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+        shared-configs[1]:
+          data-id: translator-property-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+
+dubbo:
+  provider:
+    filter: -exception
+    tag: 'translator-admin'
+  consumer:
+    check: false
+    timeout: 5000
+  cloud:
+    subscribed-services: ''
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+  protocols:
+    dubbo:
+      name: dubbo
+      port: 30341
+  registry:
+    address: nacos://${nacos.url}?namespace=${nacos.namespace}&group=TRANSLATOR_GROUP
+  service:
+    version: 1.0.0
+
+info:
+  title: ${spring.application.name}
+  author: X-TAN
+  version: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: ALWAYS
+mybatis-plus:
+  configuration:
+    log-impl: com.yunji.logger.ibatis.DynamicLevelLog
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+    org.springframework.data.redis.core.RedisTemplate: DEBUG
+
+#wangyou:
+#  appId: xo7yc6x
+#  apiKey: 72334b64716a3453ab15965d73c25109
+#  tokenHost: http://47.244.168.160:8802/requestToken
+

@@ -1,0 +1,5 @@
+nacos:
+  url: product.nacos.szyunjizn.info:8848
+  namespace: 9d23b254-5bee-49d7-a349-4935f287bd9b
+  password: 7JtuZE!!JHLp&&Rj
+  host-ip: 192.168.0.43

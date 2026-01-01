@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunjivip.cloud.admin.mapper.user.CloudAppFunctionMapper">
+
+    <resultMap id="cloudAppFunctionVO" type="com.yunjivip.cloud.dubbo.vo.user.CloudAppFunctionVO">
+        <result property="funcId" column="id" />
+        <result property="funcCode" column="func_code" />
+        <result property="funcName" column="func_name" />
+        <result property="funcDesc" column="func_desc" />
+        <result property="remarks" column="remarks" />
+    </resultMap>
+
+
+    <select id="getAppFuncByAppid" resultMap="cloudAppFunctionVO">
+        select
+        a.id,
+        a.func_code,
+        a.func_name,
+        a.func_desc,
+        a.remarks
+        from cloud_function a
+        left join cloud_app_function b on a.id=b.func_id
+        where b.app_id=#{appId} and b.enabled=1 and a.enabled=1
+    </select>
+
+</mapper>

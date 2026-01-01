@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunjivip.cloud.admin.mapper.sync.CloudDialogueTranslateTaskMapper">
+
+    <!--修改同声传译表中的网盘同步记录id-->
+    <update id="updateSyncId">
+         UPDATE cloud_dialogue_translate_task SET `sync_id` = #{syncId} WHERE `id` = #{id}
+    </update>
+
+    <!--根据用户id和记录id集合查询删除的信息-->
+    <select id="getListByUIdAndIds" resultType="com.yunjivip.cloud.dubbo.vo.CloudDialogueTranslateTaskDelVO">
+        SELECT
+            id,
+            `name`,
+            file_url,
+            file_size,
+            user_id,
+            app_id,
+            sync_id
+        FROM cloud_dialogue_translate_task WHERE user_id = #{userId} AND app_id = #{appId} AND id IN
+        <foreach collection="delIdList" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <!--查询要删除的网盘文件同步id集合-->
+    <select id="getSyncIdsByIds" resultType="java.lang.Long">
+        SELECT `sync_id` FROM cloud_dialogue_translate_task WHERE user_id = #{userId} AND app_id = #{appId} AND id IN
+        <foreach collection="delIdList" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+</mapper>

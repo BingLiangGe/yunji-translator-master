@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.yunjivip.cloud.admin.mapper.TransAsyncMapper">
+
+
+    <select id="shareTransAsync" resultType="com.yunjivip.cloud.admin.model.TransAsync">
+        SELECT ta.order_no,
+               ta.file_url,
+               ta.trans_file_url,
+               ta.from_id,
+               ta.to_id,
+               ta.trans_type,
+               ta.status,
+               ta.create_time,
+               ta.update_time,
+               ta.source_file_url,
+               ta.msg,
+               ta.create_user,
+               ta.app_id
+        FROM trans_async ta
+        WHERE EXISTS(
+                      SELECT source_file_url
+                      FROM trans_async
+                      WHERE order_no = #{orderNo}
+                        AND ta.source_file_url = source_file_url
+                  )
+    </select>
+    <select id="getFileUrl" resultType="java.lang.String">
+        SELECT file_url
+        FROM trans_async
+        WHERE order_no = #{orderNo}
+    </select>
+    <select id="languages" resultType="java.lang.String">
+        SELECT lang_name_zh  FROM  trans_lang_wangyou WHERE lang_id = #{to}
+    </select>
+</mapper>

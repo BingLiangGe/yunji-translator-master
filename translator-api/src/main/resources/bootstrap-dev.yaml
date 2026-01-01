@@ -1,0 +1,5 @@
+nacos:
+  url: 192.168.0.150:8848
+  namespace: 4dc05744-7c7c-4838-aea9-a9cd19367e72
+  password: nacos
+  host-ip: 192.168.0.199

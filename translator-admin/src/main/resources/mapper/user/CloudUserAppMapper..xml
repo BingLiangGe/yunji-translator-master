@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.yunjivip.cloud.admin.mapper.user.CloudUserAppMapper">
+
+    <resultMap id="appInfo" type="com.yunjivip.cloud.dubbo.po.user.CloudAppInfoPO">
+        <id column="app_id" property="id" />
+        <result property="apiKey" column="api_key" />
+        <result property="apiSecretKey" column="api_secret_key" />
+        <result property="appName" column="app_name" />
+        <result property="appDesc" column="app_desc" />
+        <result property="deleteFlag" column="delete_flag" />
+    </resultMap>
+
+
+
+    <select id="selectAppInfoByUserIdAndAppId" resultMap="appInfo">
+        select
+        <include refid="appInfoColumn"></include>
+        where b.user_id=#{userId} and b.app_id=#{appId}
+    </select>
+
+
+    <sql id="appInfoColumn">
+        a.id,
+        a.api_key,
+        a.api_secret_key,
+        a.app_name,
+        a.app_desc,
+        a.delete_flag
+        from cloud_app_info a
+        left join cloud_user_app b on a.id=b.app_id
+        left join cloud_user c on b.user_id=c.id
+    </sql>
+
+</mapper>

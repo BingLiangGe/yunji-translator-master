@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+    com.yunjivip.cloud.starter.web.GlobalExceptionHandler,\
+    com.yunjivip.cloud.starter.web.ResponseReturnHandler,\
+    com.yunjivip.cloud.starter.web.JacksonSerializer,\
+    com.yunjivip.cloud.starter.web.WebConfig

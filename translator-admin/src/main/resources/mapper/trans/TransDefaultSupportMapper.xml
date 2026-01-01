@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.yunjivip.cloud.admin.mapper.trans.TransDefaultSupportMapper">
+
+    <resultMap id="transDefaultSupport" type="com.yunjivip.cloud.admin.model.trans.channel.TransDefaultSupport">
+        <result property="id" column="id" />
+        <result property="channel" column="channel" />
+        <result property="model" column="model" />
+        <result property="fromLangName" column="from_lang_name" />
+        <result property="fromLangId" column="from_lang_id" />
+        <result property="fromLangCode" column="from_lang_code" />
+        <result property="toLangName" column="to_lang_name" />
+        <result property="toLangId" column="to_lang_id" />
+        <result property="toLangCode" column="to_lang_code" />
+        <result property="version" column="version" />
+        <result property="enabled" column="enabled" />
+        <result property="createUser" column="create_user" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="updateUser" column="update_user" />
+    </resultMap>
+
+
+    <select id="selectTransSupport" resultMap="transDefaultSupport">
+        SELECT * FROM trans_default_support
+        WHERE channel = #{channel}
+        <if test=" model!=null AND model !=''">
+            AND model=#{model}
+        </if>
+        <if test="fromLangId!=null AND fromLangId!=0">
+            AND from_lang_id=#{fromLangId}
+        </if>
+        AND enabled=1
+    </select>
+
+    <select id="selectTransFroms" resultType="java.lang.String">
+        SELECT from_lang_id FROM trans_default_support WHERE channel=#{channel} AND model=#{model} GROUP BY channel,model,from_lang_id  ORDER BY from_lang_id
+    </select>
+
+</mapper>

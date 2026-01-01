@@ -1,0 +1,80 @@
+websocket:
+  port: 30336
+server:
+  port: 30335
+
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  application:
+    name: translator-ws-gateway
+  profiles:
+    active: prod
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        service: ${spring.application.name}
+        username: nacos
+        password: ${nacos.password}
+        port: ${server.port}
+        ip: ${nacos.host-ip}
+        group: TRANSLATOR_GROUP
+        metadata:
+          preserve-heart-beat: false
+      config:
+        server-addr: ${nacos.url}
+        namespace: ${nacos.namespace}
+        username: nacos
+        password: ${nacos.password}
+        file-extension: yml
+        enabled: true
+        refresh-enabled: true
+        group: TRANSLATOR_GROUP
+        shared-configs[0]:
+          data-id: translator-common-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+        shared-configs[1]:
+          data-id: translator-property-${spring.profiles.active}.yml
+          group: TRANSLATOR_GROUP
+          refresh: true
+
+  main:
+    allow-bean-definition-overriding: true
+
+dubbo:
+  consumer:
+    check: false
+    timeout: 5000
+    tag: 'translator-admin'
+  cloud:
+    subscribed-services: 'translator-admin'
+  application:
+    name: ${spring.application.name}
+    qos-enable: false
+  protocols:
+    dubbo:
+      name: dubbo
+      port: -1
+  registry:
+    # 挂载到 nacos
+    address: nacos://${nacos.url}?namespace=${nacos.namespace}&group=TRANSLATOR_GROUP
+  service:
+    version: 1.0.0
+
+info:
+  title: ${spring.application.name}
+  author: X-TAN
+  version: 1.0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: ALWAYS
